@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10100e" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="256x256" href="static/images/favicon.png" />
+    <link rel="apple-touch-icon" href="static/images/favicon.png" />
+    <title>Event Calendar | The Pavillion Gardens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="The Pavillion Gardens home">
+        <img class="brand-icon" src="static/images/favicon.png" alt="" />
+        <span class="brand-lockup"><span class="brand-the">THE</span><span class="brand-title">PAVILLION</span><span class="brand-place">GARDENS · KAMPALA</span></span>
+      </a
+      ><button class="menu-toggle" aria-label="Open navigation">☰</button>
+      <nav>
+        <a href="index.html">The gardens</a
+        ><a href="index.html#experiences">Experiences</a
+        ><a href="packages.html">Packages</a
+        ><a class="active" href="calendar.html">Event calendar</a
+        ><a href="contact.html">Contact</a><a href="payments.html">Payments</a>
+      </nav>
+      <a class="button button-small" href="#reserve"
+        >Reserve a date <span>↗</span></a
+      >
+    </header>
+    <main>
+      <section class="page-hero calendar-hero">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow">MAKE THE GARDENS YOURS</p>
+          <h1>Find your<br /><em>moment.</em></h1>
+          <p class="hero-copy">
+            Choose an open date and tell us a little about your plans. Dates are
+            reserved in the order bookings are received.
+          </p>
+        </div>
+      </section>
+      <section class="booking-section section" id="reserve">
+        <div class="booking-intro">
+          <p class="eyebrow">01 — CHOOSE A DATE</p>
+          <h2>Your day,<br /><em>your way.</em></h2>
+          <p>
+            Open dates are available to request. A reservation appears on the
+            calendar as soon as your booking is submitted. One event per day.
+          </p>
+          <div class="legend">
+            <span><i class="legend-open"></i> Available</span
+            ><span><i class="legend-booked"></i> Reserved</span
+            ><span><i class="legend-selected"></i> Selected</span>
+          </div>
+          <div class="calendar-wrap">
+            <div class="calendar-top">
+              <button id="prev-month" aria-label="Previous month">←</button>
+              <h3 id="month-label">Month</h3>
+              <button id="next-month" aria-label="Next month">→</button>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+            <p
+              class="calendar-feedback"
+              id="calendar-feedback"
+              aria-live="polite"
+            ></p>
+          </div>
+        </div>
+        <form class="booking-form" id="booking-form">
+          <p class="eyebrow">02 — TELL US ABOUT IT</p>
+          <h2>Let’s start<br /><em>planning.</em></h2>
+          <div class="form-grid">
+            <label
+              >Your name<input
+                name="name"
+                required
+                autocomplete="name"
+                placeholder="Full name" /></label
+            ><label
+              >Email address<input
+                name="email"
+                required
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com" /></label
+            ><label
+              >Phone number<input
+                name="phone"
+                required
+                type="tel"
+                autocomplete="tel"
+                placeholder="+256 …" /></label
+            ><label
+              >Type of event<select name="event_type" required>
+                <option value="">Choose an occasion</option>
+                <option>Wedding</option>
+                <option>Birthday</option>
+                <option>Corporate gathering</option>
+                <option>Family celebration</option>
+                <option>Other</option>
+              </select></label
+            ><label
+              >Venue space<select name="space" required>
+                <option value="">Choose a space</option>
+                <option>Garden Lawn</option>
+                <option>Pavilion Hall</option>
+                <option>Garden + Pavilion</option>
+              </select></label
+            ><label
+              >Expected guests<input
+                name="guests"
+                type="number"
+                min="1"
+                max="5000"
+                required
+                placeholder="e.g. 120" /></label
+            ><label
+              >Selected date<input
+                name="event_date"
+                id="selected-date"
+                required
+                readonly
+                placeholder="Choose a date on the calendar" /></label
+            ><label class="full-field"
+              >A note for our team<textarea
+                name="notes"
+                rows="3"
+                placeholder="Anything you'd like us to know?"
+              ></textarea>
+            </label>
+          </div>
+          <button class="button" type="submit">
+            Reserve this date <span>↗</span>
+          </button>
+          <p class="form-message" id="booking-message" aria-live="polite"></p>
+          <p class="fine-print">
+            Submitting reserves the date while our team follows up about your
+            event and payment.
+          </p>
+        </form>
+      </section>
+      <section class="cta section">
+        <div>
+          <p class="eyebrow">NEED A HAND?</p>
+          <h2>We’re happy<br /><em>to help.</em></h2>
+        </div>
+        <a class="button" href="tel:+256702087747"
+          >Call 0702 087 747 <span>↗</span></a
+        >
+      </section>
+    </main>
+    <footer class="footer">
+      <a class="footer-brand" href="index.html"
+        >THE PAVILLION<br /><em>GARDENS</em></a
+      >
+      <div>
+        <p>MAKINDYE HILL, KAMPALA</p>
+        <p>For all events · 0702 087 747</p>
+      </div>
+      <div class="footer-links">
+        <a href="packages.html">Packages</a
+        ><a href="calendar.html">Event calendar</a
+        ><a href="contact.html">Contact</a><a href="payments.html">Payments</a
+        ><a href="admin.html">Admin</a>
+      </div>
+      <small>© 2026 THE PAVILLION GARDENS</small>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="256x256" href="static/images/favicon.png" />
+    <link rel="apple-touch-icon" href="static/images/favicon.png" />
+    <title>Admin | The Pavillion Gardens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-page">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="The Pavillion Gardens home">
+        <img class="brand-icon" src="static/images/favicon.png" alt="" />
+        <span class="brand-lockup"><span class="brand-the">THE</span><span class="brand-title">PAVILLION</span><span class="brand-place">GARDENS · KAMPALA</span></span>
+      </a
+      ><a class="button button-small" href="index.html"
+        >View public site <span>↗</span></a
+      >
+    </header>
+    <main class="admin-main">
+      <div class="admin-heading">
+        <div>
+          <p class="eyebrow">THE PAVILLION GARDENS · STAFF AREA</p>
+          <h1>Event <em>desk.</em></h1>
+          <p>Manage the venue calendar, reservations, invoices and receipts.</p>
+        </div>
+        <form id="admin-login" class="admin-login">
+          <label
+            >Admin password<input
+              type="password"
+              id="admin-password"
+              autocomplete="current-password"
+              required
+              placeholder="Enter admin password" /></label
+          ><button class="button" type="submit">Sign in <span>↗</span></button>
+        </form>
+      </div>
+      <div class="admin-tabs" role="tablist">
+        <button class="active" data-tab="events">Events calendar</button
+        ><button data-tab="reservations">Reservations</button
+        ><button data-tab="invoices">Invoices</button
+        ><button data-tab="receipts">Receipts</button>
+      </div>
+      <section class="admin-panel active" id="panel-events">
+        <div class="admin-panel-heading">
+          <div>
+            <p class="eyebrow">SCHEDULE</p>
+            <h2>Event calendar</h2>
+          </div>
+          <label>Month<input type="month" id="admin-month" /></label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Event</th>
+                <th>Space</th>
+                <th>Status</th>
+                <th>Payment</th>
+              </tr>
+            </thead>
+            <tbody id="events-rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="admin-panel" id="panel-reservations">
+        <div class="admin-panel-heading">
+          <div>
+            <p class="eyebrow">ALL BOOKINGS</p>
+            <h2>Reservations</h2>
+          </div>
+          <button class="button button-small refresh-admin">
+            Refresh <span>↻</span>
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref.</th>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Contact</th>
+                <th>Occasion</th>
+                <th>Space</th>
+                <th>Guests</th>
+                <th>Status</th>
+                <th>Payment</th>
+              </tr>
+            </thead>
+            <tbody id="reservation-rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="admin-panel" id="panel-invoices">
+        <div class="admin-panel-heading">
+          <div>
+            <p class="eyebrow">BILLING</p>
+            <h2>Invoices</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Client</th>
+                <th>Event date</th>
+                <th>Space</th>
+                <th>Amount (UGX)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="invoice-rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="admin-panel" id="panel-receipts">
+        <div class="admin-panel-heading">
+          <div>
+            <p class="eyebrow">PAYMENT RECORDS</p>
+            <h2>Receipts</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Receipt</th>
+                <th>Client</th>
+                <th>Event date</th>
+                <th>Amount (UGX)</th>
+                <th>Payment</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="receipt-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <a class="footer-brand" href="index.html"
+        >THE PAVILLION<br /><em>GARDENS</em></a
+      >
+      <div>
+        <p>STAFF EVENT DESK</p>
+        <p>Keep client booking information private.</p>
+      </div>
+      <small>ADMINISTRATION</small>
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        esc = (v) =>
+          String(v ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+      let adminPassword =
+          sessionStorage.getItem("pavillionAdminPassword") || "",
+        bookings = [];
+      const cash = (n) => `UGX ${Number(n || 0).toLocaleString("en-UG")}`;
+      document.querySelectorAll(".admin-tabs button").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".admin-tabs button")
+            .forEach((x) => x.classList.toggle("active", x === btn));
+          document
+            .querySelectorAll(".admin-panel")
+            .forEach((x) =>
+              x.classList.toggle("active", x.id === `panel-${btn.dataset.tab}`),
+            );
+        }),
+      );
+      async function loadBookings() {
+        if (!adminPassword) return;
+        const month = $("#admin-month").value;
+        try {
+          const r = await fetch(
+              `/api/admin/bookings${month ? `?month=${month}` : ""}`,
+              { headers: { "X-Admin-Password": adminPassword } },
+            ),
+            d = await r.json();
+          if (!r.ok) throw Error(d.error || "Unable to load records");
+          bookings = d.bookings;
+          $("#admin-message").textContent =
+            `${bookings.length} reservation${bookings.length === 1 ? "" : "s"} loaded.`;
+          render();
+        } catch (e) {
+          $("#admin-message").textContent = e.message;
+        }
+      }
+      function render() {
+        const sorted = [...bookings].sort((a, b) =>
+          a.event_date.localeCompare(b.event_date),
+        );
+        $("#events-rows").innerHTML =
+          sorted
+            .map(
+              (b) =>
+                `<tr><td>${esc(b.event_date)}</td><td>${esc(b.name)}</td><td>${esc(b.event_type)}</td><td>${esc(b.space)}</td><td>${esc(b.status)}</td><td>${esc(b.payment_status)}</td></tr>`,
+            )
+            .join("") ||
+          '<tr><td colspan="6">No events in this period.</td></tr>';
+        $("#reservation-rows").innerHTML =
+          sorted
+            .map(
+              (b) =>
+                `<tr><td>#${b.id}</td><td>${esc(b.event_date)}</td><td>${esc(b.name)}</td><td>${esc(b.phone)}<br>${esc(b.email)}</td><td>${esc(b.event_type)}</td><td>${esc(b.space)}</td><td>${esc(b.guests)}</td><td>${esc(b.status)}</td><td>${esc(b.payment_status)} ${b.payment_status === "paid" ? "" : `<br><button class="mini-button" data-paid="${b.id}">Mark paid</button>`}</td></tr>`,
+            )
+            .join("") || '<tr><td colspan="9">No reservations yet.</td></tr>';
+        $("#invoice-rows").innerHTML =
+          sorted
+            .map(
+              (b) =>
+                `<tr><td>${b.invoice_number ? esc(b.invoice_number) : "Draft"}</td><td>${esc(b.name)}</td><td>${esc(b.event_date)}</td><td>${esc(b.space)}</td><td><input class="amount-input" aria-label="Invoice amount in UGX" type="number" min="0" value="${Number(b.amount_ugx || 0)}" data-amount="${b.id}"></td><td><button class="mini-button" data-invoice="${b.id}">${b.invoice_number ? "Update" : "Issue"} invoice</button>${b.invoice_number ? ` <button class="mini-button" data-print="invoice" data-id="${b.id}">Print</button>` : ""}</td></tr>`,
+            )
+            .join("") ||
+          '<tr><td colspan="6">No reservations to invoice.</td></tr>';
+        const paid = sorted.filter(
+          (b) => b.receipt_number || b.payment_status === "paid",
+        );
+        $("#receipt-rows").innerHTML =
+          paid
+            .map(
+              (b) =>
+                `<tr><td>${esc(b.receipt_number || "—")}</td><td>${esc(b.name)}</td><td>${esc(b.event_date)}</td><td>${cash(b.amount_ugx)}</td><td>${esc(b.payment_status)}</td><td>${b.receipt_number ? `<button class="mini-button" data-print="receipt" data-id="${b.id}">Print receipt</button>` : `<button class="mini-button" data-paid="${b.id}">Mark paid</button>`}</td></tr>`,
+            )
+            .join("") ||
+          '<tr><td colspan="6">No receipts recorded yet.</td></tr>';
+        document.querySelectorAll("[data-invoice]").forEach(
+          (btn) =>
+            (btn.onclick = () =>
+              update({
+                action: "issue_invoice",
+                booking_id: btn.dataset.invoice,
+                amount_ugx: document.querySelector(
+                  `[data-amount="${btn.dataset.invoice}"]`,
+                ).value,
+              })),
+        );
+        document
+          .querySelectorAll("[data-paid]")
+          .forEach(
+            (btn) =>
+              (btn.onclick = () =>
+                update({ action: "mark_paid", booking_id: btn.dataset.paid })),
+          );
+        document
+          .querySelectorAll("[data-print]")
+          .forEach(
+            (btn) =>
+              (btn.onclick = () =>
+                printDocument(btn.dataset.id, btn.dataset.print)),
+          );
+      }
+      async function update(payload) {
+        try {
+          const r = await fetch("/api/admin/update", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Admin-Password": adminPassword,
+              },
+              body: JSON.stringify(payload),
+            }),
+            d = await r.json();
+          if (!r.ok) throw Error(d.error);
+          await loadBookings();
+        } catch (e) {
+          $("#admin-message").textContent = e.message;
+        }
+      }
+      function printDocument(id, kind) {
+        const b = bookings.find((x) => String(x.id) === String(id));
+        if (!b) return;
+        const number = kind === "invoice" ? b.invoice_number : b.receipt_number,
+          w = window.open("", "_blank");
+        w.document.write(
+          `<title>${kind} ${esc(number)}</title><style>body{font:16px Arial;padding:60px;color:#171714}h1{font-size:32px}hr{border:0;border-top:2px solid #e6c532}small{color:#777}</style><h1>The Pavillion Gardens</h1><small>MAKINDYE HILL · KAMPALA</small><hr><h2>${kind === "invoice" ? "INVOICE" : "PAYMENT RECEIPT"} · ${esc(number)}</h2><p>Client: ${esc(b.name)} · ${esc(b.email)} · ${esc(b.phone)}</p><p>Event: ${esc(b.event_type)} · ${esc(b.space)} · ${esc(b.event_date)}</p><p>Guests: ${esc(b.guests)}</p><h2>${cash(b.amount_ugx)}</h2><small>${kind === "invoice" ? "Please arrange payment with our team." : "Payment recorded by The Pavillion Gardens."}</small>`,
+        );
+        w.document.close();
+        w.print();
+      }
+      $("#admin-login").addEventListener("submit", (e) => {
+        e.preventDefault();
+        adminPassword = $("#admin-password").value;
+        sessionStorage.setItem("pavillionAdminPassword", adminPassword);
+        loadBookings();
+      });
+      $("#admin-month").value = new Date().toISOString().slice(0, 7);
+      $("#admin-month").addEventListener("change", loadBookings);
+      document
+        .querySelectorAll(".refresh-admin")
+        .forEach((x) => x.addEventListener("click", loadBookings));
+      if (adminPassword) {
+        $("#admin-password").value = adminPassword;
+        loadBookings();
+      }
+    </script>
+  </body>
+</html>

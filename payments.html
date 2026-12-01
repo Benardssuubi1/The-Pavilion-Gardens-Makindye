@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10100e" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="256x256" href="static/images/favicon.png" />
+    <link rel="apple-touch-icon" href="static/images/favicon.png" />
+    <title>Payments | The Pavillion Gardens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="The Pavillion Gardens home">
+        <img class="brand-icon" src="static/images/favicon.png" alt="" />
+        <span class="brand-lockup"><span class="brand-the">THE</span><span class="brand-title">PAVILLION</span><span class="brand-place">GARDENS · KAMPALA</span></span>
+      </a
+      ><button class="menu-toggle" aria-label="Open navigation">☰</button>
+      <nav>
+        <a href="index.html">The gardens</a
+        ><a href="index.html#experiences">Experiences</a
+        ><a href="packages.html">Packages</a
+        ><a href="calendar.html">Event calendar</a
+        ><a href="contact.html">Contact</a
+        ><a class="active" href="payments.html">Payments</a>
+      </nav>
+      <a class="button button-small" href="calendar.html#reserve"
+        >Book an event <span>↗</span></a
+      >
+    </header>
+    <main>
+      <section class="page-hero payment-hero">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow">A SIMPLE NEXT STEP</p>
+          <h1>Make it<br /><em>official.</em></h1>
+          <p class="hero-copy">
+            View your reservation and continue to payment when your booking
+            details are ready.
+          </p>
+        </div>
+      </section>
+      <section class="payment-section section">
+        <div class="payment-copy">
+          <p class="eyebrow">YOUR RESERVATION</p>
+          <h2>Good things<br /><em>are taking shape.</em></h2>
+          <p>
+            Enter the booking reference shown after reserving your event date.
+            Your team can connect Tender checkout here when the merchant account
+            is ready.
+          </p>
+          <div class="payment-steps">
+            <div>
+              <b>01</b><span>Reserve an open date on our calendar</span>
+            </div>
+            <div>
+              <b>02</b><span>Our team confirms your event details</span>
+            </div>
+            <div>
+              <b>03</b><span>Complete payment through the secure checkout</span>
+            </div>
+          </div>
+        </div>
+        <div class="payment-card">
+          <div class="payment-card-head">
+            <span>THE PAVILLION GARDENS</span
+            ><span class="status-pill" id="payment-status">BOOKING LOOKUP</span>
+          </div>
+          <form id="payment-form">
+            <label
+              >Booking reference<input
+                id="booking-id"
+                name="booking_id"
+                inputmode="numeric"
+                required
+                placeholder="e.g. 1042" /></label
+            ><button class="button" type="submit">
+              Find my reservation <span>↗</span>
+            </button>
+          </form>
+          <div id="payment-result" class="payment-result" aria-live="polite">
+            <p>Your reservation details will appear here.</p>
+          </div>
+          <div class="payment-methods">
+            <span>PAYMENT OPTIONS</span><b>MOBILE MONEY</b
+            ><b>VISA · MASTERCARD</b>
+          </div>
+          <p class="fine-print">
+            Secure online payment will be enabled after the Tender API
+            credentials are configured.
+          </p>
+        </div>
+      </section>
+      <section class="cta section">
+        <div>
+          <p class="eyebrow">QUESTIONS ABOUT PAYMENT?</p>
+          <h2>Talk to<br /><em>our team.</em></h2>
+        </div>
+        <a class="button" href="tel:+256702087747"
+          >Call 0702 087 747 <span>↗</span></a
+        >
+      </section>
+    </main>
+    <footer class="footer">
+      <a class="footer-brand" href="index.html"
+        >THE PAVILLION<br /><em>GARDENS</em></a
+      >
+      <div>
+        <p>MAKINDYE HILL, KAMPALA</p>
+        <p>For all events · 0702 087 747</p>
+      </div>
+      <div class="footer-links">
+        <a href="packages.html">Packages</a
+        ><a href="calendar.html">Event calendar</a
+        ><a href="contact.html">Contact</a><a href="payments.html">Payments</a
+        ><a href="admin.html">Admin</a>
+      </div>
+      <small>© 2026 THE PAVILLION GARDENS</small>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>

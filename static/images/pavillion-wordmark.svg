@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 76" role="img" aria-labelledby="title">
+  <title id="title">The Pavillion Gardens</title>
+  <g fill="none" stroke="#d6b51e" stroke-width="2.4" stroke-linecap="round">
+    <path d="M26 48c-2-16 5-27 16-35 8 13 8 25-1 37"/>
+    <path d="M27 48C17 35 16 25 20 15c12 6 18 16 18 30"/>
+    <path d="M28 48c11-13 22-16 33-13-4 12-14 19-31 19"/>
+    <path d="M28 50v12"/>
+  </g>
+  <text x="75" y="27" fill="#766416" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="3.4">THE</text>
+  <text x="73" y="49" fill="#171714" font-family="Georgia,serif" font-size="25" letter-spacing=".3">PAVILLION</text>
+  <path d="M75 56h236" stroke="#e2cb59" stroke-width="1"/>
+  <text x="75" y="69" fill="#282721" font-family="Arial,sans-serif" font-size="9" font-weight="600" letter-spacing="4.3">GARDENS · KAMPALA</text>
+</svg>
