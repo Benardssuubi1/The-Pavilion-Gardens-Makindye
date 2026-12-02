@@ -201,7 +201,7 @@
             d = await r.json();
           if (!r.ok) throw Error(d.error || "Unable to load records");
           bookings = d.bookings;
-          $("#admin-message").textContent =
+          $("#admin-message").textConten
             `${bookings.length} reservation${bookings.length === 1 ? "" : "s"} loaded.`;
           render();
         } catch (e) {
