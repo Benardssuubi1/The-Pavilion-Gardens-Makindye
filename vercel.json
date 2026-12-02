@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://tpg-api-1coo.onrender.com/api/:path*"
+    }
+  ]
+}
